@@ -1,6 +1,20 @@
 ## Defining custom `gptel` commands
 
-GPTel provides `gptel-request`, a lower level function, to query ChatGPT with custom behavior. See its documentation for details.
+GPTel provides `gptel-request`, a lower level function, to query ChatGPT with custom behavior. 
+
+Its signature is as follows:
+```elisp
+(gptel-request
+ "my prompt"
+ ;; The below keys are optional
+ :buffer some-buffer-or-name            ;defaults to (current-buffer)
+ :system "Chat directive here"          ;defaults to gptel--system-message
+ :position some-pt                      ;defaults to (point)
+ :context (list "any other info")       ;will be available to the callback
+ :callback (lambda (response info) ...)      ;called with the response and an info plist
+ )
+```
+See its documentation for details.
 
 #### Example 1
 
