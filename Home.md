@@ -11,7 +11,8 @@ Its signature is as follows:
  :system "Chat directive here"               ;defaults to gptel--system-message
  :position some-pt                           ;defaults to (point)
  :context (list "any other info")            ;will be available to the callback
- :callback (lambda (response info) ...)      ;called with the response and an info plist
+ :callback (lambda (response info) ...)           ;called with the response and an info plist
+                                             ;defaults to inserting the response below :position
  )
 ```
 See its documentation for details.
