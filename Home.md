@@ -5,7 +5,7 @@ GPTel provides `gptel-request`, a lower level function, to query ChatGPT with cu
 Its signature is as follows:
 ```elisp
 (gptel-request
- "my prompt"
+ "my prompt"                                 ;the prompt to send to ChatGPT
  ;; The below keys are optional
  :buffer some-buffer-or-name                 ;defaults to (current-buffer)
  :system "Chat directive here"               ;defaults to gptel--system-message
