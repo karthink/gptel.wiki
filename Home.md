@@ -32,7 +32,7 @@ For example, to define a command that accepts a prompt in the minibuffer and pop
      (if (not response)
          (message "gptel-quick failed with message: %s" (plist-get info :status))
        (with-current-buffer (get-buffer-create "*gptel-quick*")
-         (erase-buffer)
+         (let ((inhibit-read-only t)) (erase-buffer))
          (insert response)
          (special-mode)
          (display-buffer (current-buffer)
