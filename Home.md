@@ -44,7 +44,7 @@ For example, to define a command that accepts a prompt in the minibuffer and pop
 
 #### Example 2
 
-A command that asks ChatGPT to rewrite and replace the current line. Calling with a prefix-arg will query the user for the instructions to include with the text.
+A command that asks ChatGPT to rewrite and replace the current region, sentence or line. Calling with a prefix-arg will query the user for the instructions to include with the text.
 
 ```elisp
 (defun gptel-rewrite-and-replace (bounds &optional directive)
