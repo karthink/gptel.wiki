@@ -43,20 +43,23 @@ For example, to define a command that accepts a prompt in the minibuffer and pop
 
 #### Example 2
 
-A command that asks ChatGPT to rewrite and replace the current line:
+A command that asks ChatGPT to rewrite and replace the current line. Calling with a prefix-arg will query the user for the instructions to include with the text.
 
 ```elisp
-(defun gptel-rewrite-and-replace (bounds)
+(defun gptel-rewrite-and-replace (bounds &optional directive)
   (interactive
    (list
     (cond
      ((use-region-p) (cons (region-beginning) (region-end)))
      ((derived-mode-p 'text-mode)
       (list (bounds-of-thing-at-point 'sentence)))
-     (t (cons (line-beginning-position) (line-end-position))))))
+     (t (cons (line-beginning-position) (line-end-position))))
+    (and current-prefix-arg
+         (read-string "ChatGPT Directive: "
+                      "You are a prose editor. Rewrite my prompt more professionally."))))
   (gptel-request
    (buffer-substring-no-properties (car bounds) (cdr bounds)) ;the prompt
-   :system "You are a prose editor. Rewrite my prompt more professionally."
+   :system (or directive "You are a prose editor. Rewrite my prompt more professionally.")
    :buffer (current-buffer)
    :context (cons (set-marker (make-marker) (car bounds))
                   (set-marker (make-marker) (cdr bounds)))
