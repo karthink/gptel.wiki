@@ -7,10 +7,10 @@ Its signature is as follows:
 (gptel-request
  "my prompt"
  ;; The below keys are optional
- :buffer some-buffer-or-name            ;defaults to (current-buffer)
- :system "Chat directive here"          ;defaults to gptel--system-message
- :position some-pt                      ;defaults to (point)
- :context (list "any other info")       ;will be available to the callback
+ :buffer some-buffer-or-name                 ;defaults to (current-buffer)
+ :system "Chat directive here"               ;defaults to gptel--system-message
+ :position some-pt                           ;defaults to (point)
+ :context (list "any other info")            ;will be available to the callback
  :callback (lambda (response info) ...)      ;called with the response and an info plist
  )
 ```
