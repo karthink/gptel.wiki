@@ -12,7 +12,7 @@ Its signature is as follows:
  :position some-pt                           ;defaults to (point)
  :context (list "any other info")            ;will be available to the callback
  :callback (lambda (response info) ...)      ;called with the response and an info plist
-                                             ;defaults to inserting the response below :position
+                                             ;defaults to inserting the response at :position
  )
 ```
 See its documentation for details.
