@@ -7,12 +7,12 @@ Its signature is as follows:
 (gptel-request
  "my prompt"                                 ;the prompt to send to ChatGPT
  ;; The below keys are all optional
- :buffer some-buffer-or-name                 ;defaults to (current-buffer)
- :system "Chat directive here"               ;defaults to gptel--system-message
- :position some-pt                           ;defaults to (point)
- :context (list "any other info")            ;will be available to the callback
- :callback (lambda (response info) ...))     ;called with the response and an info plist
-                                             ;defaults to inserting the response at :position
+ :buffer   some-buffer-or-name              ;defaults to (current-buffer)
+ :system   "Chat directive here"            ;defaults to gptel--system-message
+ :position some-pt                          ;defaults to (point)
+ :context  (list "any other info")          ;will be available to the callback
+ :callback (lambda (response info) ...))    ;called with the response and an info plist
+                                            ;defaults to inserting the response at :position
 ```
 See its documentation for details.
 
