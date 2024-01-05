@@ -81,3 +81,46 @@ A command that asks ChatGPT to rewrite and replace the current region, sentence 
              (set-marker end nil)
              (message "Rewrote line. Original line saved to kill-ring."))))))))
 ```
+
+## Formatting in-buffer refactored code
+
+Depending on your model or prompt, sometimes returned in-buffer refactored code would not be perfect, i.e. it would have incorrect indentation or even include Markdown formatting. The below is an example for how to add a hook to automatically fix such cases.
+
+```emacs-lisp
+(cl-defun my/clean-up-gptel-refactored-code ()
+  "Clean up the code responses for refactored code in the current buffer.
+Current buffer is guaranteed to be the response buffer."
+  (when gptel-mode ; Don't want this to happen in the dedicated buffer.
+    (cl-return-from my/clean-up-gptel-refactored-code))
+  (save-excursion
+    (let* ((res-beg (point-min))
+           (res-end nil)
+           (contents nil))
+      (unless (get-text-property res-beg 'gptel)
+        (setq res-beg (next-single-property-change res-beg 'gptel)))
+      (while res-beg
+        (setq res-end (next-single-property-change res-beg 'gptel))
+        (unless res-end
+          (setq res-end (point-max)))
+        (setq contents (buffer-substring-no-properties res-beg
+                                                       res-end))
+        (setq contents (replace-regexp-in-string "\n*``.*\n*"
+                                                 ""
+                                                 contents))
+        (delete-region res-beg res-end)
+        (goto-char res-beg)
+        (insert contents)
+        (setq res-end (point))
+        ;; Indent the code to match the buffer indentation if it's messed up.
+        (indent-region res-beg res-end)
+        (pulse-momentary-highlight-region res-beg res-end)
+        (setq res-beg (next-single-property-change res-beg 'gptel))))))
+```
+
+Then, where you config `gptel`, add:
+
+```emacs-lisp
+(add-hook 'gptel-post-response-hook #'my/clean-up-gptel-refactored-code)
+```
+
+What this does is remove the Markdown tags and automatically indent the code with respect to the buffer. When you send the prompt, you can see the streamed-in bad code, and after the streaming is complete, it refactors it.
