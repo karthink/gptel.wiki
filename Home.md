@@ -120,7 +120,7 @@ Current buffer is guaranteed to be the response buffer."
 Then, where you config `gptel`, add:
 
 ```emacs-lisp
-(add-hook 'gptel-post-response-hook #'my/clean-up-gptel-refactored-code)
+(add-hook 'gptel-post-response-functions #'my/clean-up-gptel-refactored-code)
 ```
 
 What this does is remove the Markdown tags and automatically indent the code with respect to the buffer. When you send the prompt, you can see the streamed-in bad code, and after the streaming is complete, it refactors it.
