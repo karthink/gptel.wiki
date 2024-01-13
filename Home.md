@@ -87,34 +87,25 @@ A command that asks ChatGPT to rewrite and replace the current region, sentence 
 Depending on your model or prompt, sometimes returned in-buffer refactored code would not be perfect, i.e. it would have incorrect indentation or even include Markdown formatting. The below is an example for how to add a hook to automatically fix such cases.
 
 ```emacs-lisp
-(cl-defun my/clean-up-gptel-refactored-code ()
+(cl-defun my/clean-up-gptel-refactored-code (beg end)
   "Clean up the code responses for refactored code in the current buffer.
-Current buffer is guaranteed to be the response buffer."
-  (when gptel-mode ; Don't want this to happen in the dedicated buffer.
+
+The response is placed between BEG and END.  The current buffer is
+guaranteed to be the response buffer."
+  (when gptel-mode          ; Don't want this to happen in the dedicated buffer.
     (cl-return-from my/clean-up-gptel-refactored-code))
-  (save-excursion
-    (let* ((res-beg (point-min))
-           (res-end nil)
-           (contents nil))
-      (unless (get-text-property res-beg 'gptel)
-        (setq res-beg (next-single-property-change res-beg 'gptel)))
-      (while res-beg
-        (setq res-end (next-single-property-change res-beg 'gptel))
-        (unless res-end
-          (setq res-end (point-max)))
-        (setq contents (buffer-substring-no-properties res-beg
-                                                       res-end))
-        (setq contents (replace-regexp-in-string "\n*``.*\n*"
-                                                 ""
-                                                 contents))
-        (delete-region res-beg res-end)
-        (goto-char res-beg)
-        (insert contents)
-        (setq res-end (point))
-        ;; Indent the code to match the buffer indentation if it's messed up.
-        (indent-region res-beg res-end)
-        (pulse-momentary-highlight-region res-beg res-end)
-        (setq res-beg (next-single-property-change res-beg 'gptel))))))
+  (when (and beg end)
+    (save-excursion
+      (let ((contents
+             (replace-regexp-in-string
+              "\n*``.*\n*" ""
+              (buffer-substring-no-properties beg end))))
+        (delete-region beg end)
+        (goto-char beg)
+        (insert contents))
+      ;; Indent the code to match the buffer indentation if it's messed up.
+      (indent-region beg end)
+      (pulse-momentary-highlight-region beg end))))
 ```
 
 Then, where you config `gptel`, add:
