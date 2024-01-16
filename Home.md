@@ -82,6 +82,38 @@ A command that asks ChatGPT to rewrite and replace the current region, sentence 
              (message "Rewrote line. Original line saved to kill-ring."))))))))
 ```
 
+## Embark actions using gptel-request
+
+Get Kagi to generate a summary of a link:
+
+```elisp
+(defun my/kagi-summarize (url)
+  (let ((gptel-backend gptel--kagi)
+        (gptel-model "summarize:agnes")) ;or summarize:cecil, summarize:daphne, summarize:muriel
+    (gptel-request
+     url
+     :callback
+     (lambda (response info)
+       (if response
+           (with-current-buffer (get-buffer-create "*Kagi Summary*")
+             (let ((inhibit-read-only t))
+               (erase-buffer)
+               (visual-line-mode 1)
+               (insert response)
+               (display-buffer
+                (current-buffer)
+                '((display-buffer-in-side-window
+                   display-buffer-at-bottom)
+                  (side . bottom))))
+             (special-mode 1))
+         (message "gptel-request failed with message: %s"
+                  (plist-get info :status)))))))
+
+(keymap-set embark-url-map "=" #'my/kagi-summarize)
+```
+
+Running `embark-act` on a (text or video) link followed by `=` will pop up a summary of the link contents at the bottom of the screen.
+
 ## Formatting in-buffer refactored code
 
 Depending on your model or prompt, sometimes returned in-buffer refactored code would not be perfect, i.e. it would have incorrect indentation or even include Markdown formatting. The below is an example for how to add a hook to automatically fix such cases.
@@ -115,3 +147,4 @@ Then, where you config `gptel`, add:
 ```
 
 What this does is remove the Markdown tags and automatically indent the code with respect to the buffer. When you send the prompt, you can see the streamed-in bad code, and after the streaming is complete, it refactors it.
+
