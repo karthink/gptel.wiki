@@ -87,6 +87,11 @@ A command that asks ChatGPT to rewrite and replace the current region, sentence 
 #### Generate a summary of a URL with Kagi
 
 ```elisp
+;; Create a kagi backend if you don't have one defined
+(defvar gptel--kagi
+  (gptel-make-kagi "Kagi" :key "YOUR_KAGI_KEY")) ;or function that returns a key
+
+;; Function that requests kagi for a url summary and shows it in a side-window
 (defun my/kagi-summarize (url)
   (let ((gptel-backend gptel--kagi)
         (gptel-model "summarize:agnes")) ;or summarize:cecil, summarize:daphne, summarize:muriel
