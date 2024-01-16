@@ -114,6 +114,7 @@ A command that asks ChatGPT to rewrite and replace the current region, sentence 
          (message "gptel-request failed with message: %s"
                   (plist-get info :status)))))))
 
+;; Make this function available to Embark
 (keymap-set embark-url-map "=" #'my/kagi-summarize)
 ```
 
