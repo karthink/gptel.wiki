@@ -84,7 +84,7 @@ A command that asks ChatGPT to rewrite and replace the current region, sentence 
 
 ## Embark actions using gptel-request
 
-Get Kagi to generate a summary of a link:
+#### Generate a summary of a URL with Kagi
 
 ```elisp
 (defun my/kagi-summarize (url)
