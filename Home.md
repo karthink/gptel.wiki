@@ -259,5 +259,5 @@ This is quite experimental, and might have some side effects with certain modes.
 
 (defun my/clean-up-llm-response (beg end)
   (if (bound-and-true-p gptel-mode) ; Make sure we are in the dedicated buffer.
-      (my/clean-up-llm-chat-response beg end)
+      (my/clean-up-llm-chat-response beg end))
 ```
