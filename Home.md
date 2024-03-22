@@ -177,6 +177,8 @@ What this does is remove the Markdown tags and automatically indent the code wit
 
 ## Rendering LaTeX in dedicated chat buffer
 
+![latex](https://github.com/karthink/gptel/assets/41439659/1b559764-25b2-4928-acb5-26b5a9a72f11)
+
 Sometimes the chat model likes to talk in LaTeX when you ask it math questions. Most online LLM interfaces support rendering of LaTeX through MathJax. Below is some code that will configure Org mode to allow rendering LaTeX, *even if your GPTel buffer does not use Org mode*. This is achieved by switching to Org, rendering the LaTeX (if any are detected) and then switching back to the previous mode.
 
 This is quite experimental, and might have some side effects with certain modes.
