@@ -81,7 +81,7 @@ A command that asks ChatGPT to rewrite and replace the current region, sentence 
              (message "Rewrote line. Original line saved to kill-ring."))))))))
 ```
 
-## Example 3: Quickly lookup, explain or summarize the thing or region at point
+## Example 3: Quickly explain the thing or region at point
 
 A slightly more comprehensive use of `gptel-request` can be found in the [gptel-quick](https://github.com/karthink/gptel-quick) package.  The included `gptel-quick` command shows a short summary or explanation of the word at point, or an active region, in a popup.  This is useful for quickly looking up names, words, phrases, or summarizing/explaining prose or snippets of code, with minimal friction:
 
