@@ -8,7 +8,7 @@ To add this to gptel, you'll need to install the inline-diff package.  Use `pack
 
 ```elisp
 (use-package inline-diff
-  :straight '(:repo "https://code.tecosaur.net/tec/inline-diff")
+  :straight (:repo "https://code.tecosaur.net/tec/inline-diff")
   :after gptel-rewrite) ;or use :defer
 ```
 
