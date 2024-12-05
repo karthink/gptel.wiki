@@ -15,6 +15,7 @@ To add this to gptel, you'll need to install the inline-diff package.  Use `pack
 And here's how you can add it to `gptel-rewrite`
 
 ```elisp
+;; Updated version available at https://github.com/karthink/gptel/wiki
 (use-package gptel-rewrite
   :after gptel
   :bind (:map gptel-rewrite-actions-map
