@@ -91,6 +91,67 @@ And you can tweak the detail in the response on the fly:
 
 https://github.com/karthink/gptel-quick/assets/8607532/47c862fb-5240-4287-96cf-92f0fe194d1d
 
+## Example 4: Get the LLM to name your chat buffer (#520)
+
+Feed the LLM the text of your chat buffer and get it to suggest a name.  Prompt the user and rename the buffer/file appropriately.
+
+This shows and advanced `gptel-request` feature:  basically, you construct a conversation consisting of this sequence:
+
+```md
+system message: "I will provide a transcript of a chat with an LLM.  Suggest a short and informative name for a file to store this chat in..."
+
+user: <no message>
+
+assistant: What is the chat content?
+
+user: <contents of buffer here>
+```
+
+The system message is supplied to `gptel-request` via the `:system` keywrod argument.  The series of exchanges is supplied as a list:
+
+```elisp
+(nil                                    ;no user message
+ "What is the chat content?"            ;llm response, prefilled
+ (buffer-substring-no-properties ...))  ;user message
+```
+
+In the `:callback` argument, we collect the response string and use it to rename the buffer or file.
+
+Here is `gptel-rename-chat`:
+
+```elisp
+(defun gptel-rename-chat ()
+  (interactive)
+  (unless gptel-mode
+    (user-error "This command is intended to be used in gptel chat buffers."))
+  (let ((gptel-model 'gpt-4o-mini))
+    (gptel-request
+        (list nil                                    ;user
+              "What is the chat content?"            ;llm
+              (concat "```" (if (eq major-mode 'org-mode) "org" "markdown") "\n"
+                      (buffer-substring-no-properties (point-min) (point-max))
+                      "\n```"))                      ;user
+      :system
+      (list (format                                  ;system message
+             "I will provide a transcript of a chat with an LLM.  \
+Suggest a short and informative name for a file to store this chat in.  \
+Use the following guidelines:
+- be very concise, one very short sentence at most
+- no spaces, use underscores if required
+- return ONLY the title, no explanation or summary
+- append the extension .%s"
+             (if (eq major-mode 'org-mode) "org" "md")))
+      :callback
+      (lambda (resp info)                           ;callback called with response and request info
+        (if (stringp resp)
+            (let ((buf (plist-get info :buffer)))
+              (when (and (buffer-live-p buf)
+                         (y-or-n-p (format "Rename buffer %s to %s? " (buffer-name buf) resp)))
+                (with-current-buffer buf (rename-visited-file resp))))
+          (message "Error(%s): did not receive a response from the LLM."
+                   (plist-get info :status)))))))
+```
+
 ## Embark actions using gptel-request
 
 #### Generate a summary of a URL with Kagi
