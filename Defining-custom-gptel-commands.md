@@ -1,4 +1,4 @@
-GPTel provides `gptel-request`, a lower level function, to query ChatGPT with custom behavior. 
+gptel provides `gptel-request`, a lower level function, to query ChatGPT with custom behavior. 
 
 Its signature is as follows:
 ```elisp
