@@ -136,44 +136,6 @@ Example:
 ## Emacs Tools 
 
 
-### read_buffer
-
-``` emacs-lisp
-(gptel-make-tool
- :function (lambda (buffer)
-             (unless (buffer-live-p (get-buffer buffer))
-               (error "Error: buffer %s is not live." buffer))
-             (with-current-buffer buffer
-               (buffer-substring-no-properties (point-min) (point-max))))
- :name "read_buffer"
- :description "Return the contents of an Emacs buffer"
- :args (list '(:name "buffer"
-               :type string
-               :description "The name of the buffer whose contents are to be retrieved"))
- :category "emacs")
-```
-
-### append_to_buffer
-
-``` emacs-lisp
-(gptel-make-tool
- :function (lambda (buffer text)
-             (with-current-buffer (get-buffer-create buffer)
-               (save-excursion
-                 (goto-char (point-max))
-                 (insert text)))
-             (format "Appended text to buffer %s" buffer))
- :name "append_to_buffer"
- :description "Append text to an Emacs buffer. If the buffer does not exist, it will be created."
- :args (list '(:name "buffer"
-               :type string
-               :description "The name of the buffer to append text to.")
-             '(:name "text"
-               :type string
-               :description "The text to append to the buffer."))
- :category "emacs")
-```
-
 ### echo_message
 
 ``` emacs-lisp
@@ -390,6 +352,43 @@ by CONNECTION-NAME, evaluate the query, and return the result as a string."
 
 ## Buffer/File Editing Tools 
 
+### read_buffer
+
+``` emacs-lisp
+(gptel-make-tool
+ :function (lambda (buffer)
+             (unless (buffer-live-p (get-buffer buffer))
+               (error "Error: buffer %s is not live." buffer))
+             (with-current-buffer buffer
+               (buffer-substring-no-properties (point-min) (point-max))))
+ :name "read_buffer"
+ :description "Return the contents of an Emacs buffer"
+ :args (list '(:name "buffer"
+               :type string
+               :description "The name of the buffer whose contents are to be retrieved"))
+ :category "emacs")
+```
+
+### append_to_buffer
+
+``` emacs-lisp
+(gptel-make-tool
+ :function (lambda (buffer text)
+             (with-current-buffer (get-buffer-create buffer)
+               (save-excursion
+                 (goto-char (point-max))
+                 (insert text)))
+             (format "Appended text to buffer %s" buffer))
+ :name "append_to_buffer"
+ :description "Append text to an Emacs buffer. If the buffer does not exist, it will be created."
+ :args (list '(:name "buffer"
+               :type string
+               :description "The name of the buffer to append text to.")
+             '(:name "text"
+               :type string
+               :description "The text to append to the buffer."))
+ :category "emacs")
+```
 
 ### EditBuffer
 
