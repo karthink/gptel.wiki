@@ -133,6 +133,22 @@ Example:
    :category "filesystem")
 ```
 
+### run_command
+
+``` emacs-lisp
+(gptel-make-tool
+   :function (lambda (command)
+               (with-temp-message (format "Running command: %s" command)
+                 (shell-command-to-string command)))
+   :name "run_command"
+   :description "Run a command."
+   :args (list
+          '(:name "command"
+                  :type "string"
+                  :description "Command to run."))
+   :category "command")
+```
+
 ## Emacs Tools 
 
 
