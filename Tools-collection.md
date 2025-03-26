@@ -149,6 +149,42 @@ Example:
    :category "command")
 ```
 
+### run_async_command
+
+``` emacs-lisp
+(defun run_async_command (callback command)
+  "Run COMMAND asynchronously and pass output to CALLBACK."
+  (condition-case error
+      (let ((buffer (generate-new-buffer " *async output*")))
+        (with-temp-message (format "Running async command: %s" command)
+          (async-shell-command command buffer nil))
+        (let ((proc (get-buffer-process buffer)))
+          (when proc
+            (set-process-sentinel
+             proc
+             (lambda (process _event)
+               (unless (process-live-p process)
+                 (with-current-buffer (process-buffer process)
+                   (let ((output (buffer-substring-no-properties (point-min) (point-max))))
+                     (kill-buffer (current-buffer))
+                     (funcall callback output)))))))))
+    (t
+     ;; Handle any kind of error
+     (funcall callback (format "An error occurred: %s" error)))))
+
+(gptel-make-tool
+ :function #'run_async_command
+ :name "run_async_command"
+ :description "Run an async command."
+ :args (list
+        '(:name "command"
+                :type "string"
+                :description "Command to run."))
+ :category "command"
+ :async t
+ :include t)
+```
+
 ## Emacs Tools 
 
 
