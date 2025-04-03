@@ -127,7 +127,7 @@ Example:
         (if (not edit-success)
             (format "Failed to edited %s" file-name)
           (write-file file-name)
-          (format "Successfully edited %s" file-name)))))
+          (format "Successfully edited %s at line %d" file-name line-number)))))
 (gptel-make-tool
    :function #'my-gptel--edit-file
    :name "edit_file"
