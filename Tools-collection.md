@@ -162,45 +162,30 @@ a old-string and a new-string, new-string will replace the old-string at the spe
    :category "filesystem")
 ```
 
-### run_script
-
-``` emacs-lisp
-(gptel-make-tool
-   :function (lambda (script_program script_file script_args)
-               (with-temp-message "Executing command ..."
-                 (shell-command-to-string
-                  (concat script_program " "
-                          (expand-file-name script_file) " "
-                          script_args))))
-   :name "run_script"
-   :description "Run script"
-   :args (list
-          '(:name "script_program"
-                  :type string
-                  :description "Program to run the the script.")
-          '(:name "script_file"
-                  :type string
-                  :description "Path to the script to run. Supports relative paths and ~.")
-          '(:name "script_args"
-                  :type string
-                  :description "Args for script to run."))
-   :category "filesystem")
-```
 
 ### run_command
 
 ``` emacs-lisp
-(gptel-make-tool
-   :function (lambda (command)
-               (with-temp-message (format "Running command: %s" command)
-                 (shell-command-to-string command)))
-   :name "run_command"
-   :description "Run a command."
-   :args (list
-          '(:name "command"
-                  :type "string"
-                  :description "Command to run."))
-   :category "command")
+    (gptel-make-tool
+     :function (lambda (command &optional working_dir)
+                 (with-temp-message (format "Executing command: `%s`" command)
+                   (let ((default-directory (if (and working_dir (not (string= working_dir "")))
+                                                (expand-file-name working_dir)
+                                              default-directory)))
+                     (shell-command-to-string command))))
+     :name "run_command"
+     :description "Executes a shell command and returns the output as a string. IMPORTANT: This tool allows execution of arbitrary code; user confirmation will be required before any command is run."
+     :args (list
+            '(:name "command"
+                    :type string
+                    :description "The complete shell command to execute.")
+            '(:name "working_dir"
+                    :type string
+                    :description "Optional: The directory in which to run the command. Defaults to the current directory if not specified."))
+     :category "command"
+     :confirm t
+     :include t)
+
 ```
 
 ### run_async_command
