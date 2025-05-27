@@ -115,6 +115,7 @@ Example:
   "In FILE-PATH, apply FILE-EDITS with pattern matching and replacing."
   (if (and file-path (not (string= file-path "")) file-edits)
       (with-current-buffer (get-buffer-create "*edit-file*")
+        (erase-buffer)
         (insert-file-contents (expand-file-name file-path))
         (let ((inhibit-read-only t)
               (case-fold-search nil)
