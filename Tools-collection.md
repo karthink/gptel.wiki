@@ -551,6 +551,7 @@ by CONNECTION-NAME, evaluate the query, and return the result as a string."
 
 For more tools and discussions:
 
--   [llm-tool-collection](https://github.com/skissue/llm-tool-collection) - A community collection of tools for use with LLM clients in Emacs. To discuss tools, check out the [discussions page](https://github.com/skissue/llm-tool-collection/discussions)
--   [codel.el](https://github.com/ultronozm/codel.el) - A collection of code editing tools
--   [mcp.el](https://github.com/lizqwerscott/mcp.el) - Model Context Protocol implementation for Emacs
+- [llm-tool-collection](https://github.com/skissue/llm-tool-collection) - A community collection of tools for use with LLM clients in Emacs. To discuss tools, check out the [discussions page](https://github.com/skissue/llm-tool-collection/discussions)
+- [codel.el](https://github.com/ultronozm/codel.el) - A collection of code editing tools
+- [mcp.el](https://github.com/lizqwerscott/mcp.el) - Model Context Protocol implementation for Emacs
+- [Alain Lafon’s tool collection](https://github.com/munen/emacs.d?tab=readme-ov-file#tool-use) - Additional tools not listed here.
