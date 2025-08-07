@@ -120,3 +120,23 @@ This is quite experimental, and might have some side effects with certain modes.
   (if (bound-and-true-p gptel-mode) ; Make sure we are in the dedicated buffer.
       (my/clean-up-llm-chat-response beg end))
 ```
+
+## Handling headings when using `gptel-org-branching-context`
+
+In org mode, if gptel responses have headings, they will affect the follow-up if `gptel-org-branching-context` is set to non-nil.s The following can be used to replace the org headings.
+
+```emacs-lisp
+(defun my/gptel-remove-headings (beg end)
+  (when (derived-mode-p 'org-mode)
+    (save-excursion
+      (goto-char beg)
+      (while (re-search-forward org-heading-regexp end t)
+        (forward-line 0)
+        (delete-char (1+ (length (match-string 1))))
+        (insert-and-inherit "*")
+        (end-of-line)
+        (skip-chars-backward " \t\r")
+        (insert-and-inherit "*")))))
+
+(add-hook 'gptel-post-response-functions #'my/gptel-remove-headings)
+```
