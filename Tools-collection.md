@@ -28,6 +28,22 @@ Example:
               :category "web"))
 ```
 
+
+## External Tool sources
+
+For more tools and discussions:
+
+- [llm-tool-collection](https://github.com/skissue/llm-tool-collection) - A community collection of tools for use with LLM clients in Emacs. To discuss tools, check out the [discussions page](https://github.com/skissue/llm-tool-collection/discussions)
+- [ragmacs](https://github.com/positron-solutions/ragmacs) - A Collection of tools for Emacs introspection. 
+- [codel.el](https://github.com/ultronozm/codel.el) - A collection of code editing tools.
+- [Alain Lafon’s tool collection](https://github.com/munen/emacs.d?tab=readme-ov-file#tool-use) - Additional tools not listed here.
+
+## Tools from MCP
+
+Tools provided by MCP servers are provided via the [mcp.el](https://github.com/lizqwerscott/mcp.el) package.
+
+Below are examples of some gptel tools.
+
 ## Filesystem Tools 
 
 
@@ -546,12 +562,3 @@ by CONNECTION-NAME, evaluate the query, and return the result as a string."
                 :required t))
  :category "edit")
 ```
-
-## External Resources 
-
-For more tools and discussions:
-
-- [llm-tool-collection](https://github.com/skissue/llm-tool-collection) - A community collection of tools for use with LLM clients in Emacs. To discuss tools, check out the [discussions page](https://github.com/skissue/llm-tool-collection/discussions)
-- [codel.el](https://github.com/ultronozm/codel.el) - A collection of code editing tools
-- [mcp.el](https://github.com/lizqwerscott/mcp.el) - Model Context Protocol implementation for Emacs
-- [Alain Lafon’s tool collection](https://github.com/munen/emacs.d?tab=readme-ov-file#tool-use) - Additional tools not listed here.
