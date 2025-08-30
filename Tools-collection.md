@@ -36,6 +36,7 @@ For more tools and discussions:
 - [llm-tool-collection](https://github.com/skissue/llm-tool-collection) - A community collection of tools for use with LLM clients in Emacs. To discuss tools, check out the [discussions page](https://github.com/skissue/llm-tool-collection/discussions)
 - [ragmacs](https://github.com/positron-solutions/ragmacs) - A Collection of tools for Emacs introspection. 
 - [codel.el](https://github.com/ultronozm/codel.el) - A collection of code editing tools.
+- [gptel-org-tools](https://codeberg.org/bajsicki/gptel-org-tools) - Tools for interacting with Org files. 
 - [Alain Lafon’s tool collection](https://github.com/munen/emacs.d?tab=readme-ov-file#tool-use) - Additional tools not listed here.
 
 ## Tools from MCP
