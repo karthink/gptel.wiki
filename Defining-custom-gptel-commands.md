@@ -107,7 +107,7 @@ assistant: What is the chat content?
 user: <contents of buffer here>
 ```
 
-The system message is supplied to `gptel-request` via the `:system` keywrod argument.  The series of exchanges is supplied as a list:
+The system message is supplied to `gptel-request` via the `:system` keyword argument.  The series of exchanges is supplied as a list:
 
 ```elisp
 (nil                                    ;no user message
