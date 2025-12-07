@@ -1,4 +1,6 @@
-This page catalogs user-contributed tools for use with gptel\'s tool-use feature. These tools allow LLMs to perform various actions within Emacs, access external services, and manipulate data.
+This page catalogs some user-contributed tools for use with gptel\'s tool-use feature. These tools allow LLMs to perform various actions within Emacs, access external services, and manipulate data.
+
+These tools are meant to be examples only.  For continuously maintained and tested tools, please use [llm-tool-collection](https://github.com/skissue/llm-tool-collection) or [gptel-agent](https://github.com/karthink/gptel-agent).
 
 ## Using Tools 
 
